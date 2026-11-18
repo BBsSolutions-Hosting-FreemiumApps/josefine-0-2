@@ -26,23 +26,25 @@ Results are honest: **pass** = actually executed in the sandbox and passed; **no
 | 18 | Colour contrast (WCAG formula computed) | text 13.69:1, muted 5.83:1, on-plum 9.39:1, on-plum-dark 12.40:1, on-gold 6.15:1, gold-ink 5.56:1 (5.01:1 on alt bg), error 6.05:1 (5.65:1 on error bg), border-strong 3.51:1, text-on-surface 14.51:1 | pass (all ≥ 4.5:1 text, ≥ 3:1 borders) |
 | 19 | Session guide helper (deterministic) | Node harness loading `app.js` with DOM stubs, calling the exposed `guideAnswer`: 19 questions covering price, video call, NL-only, meditation, process, privacy, contact, tarot-as-mirror, daycard, walking, availability; blocked topics (draw a card, predictions, crypto advice, other person's feelings, medical) and 2 unknown questions → exact fallback “Please ask Josie directly so she can confirm.” | pass (19/19) |
 
+| 20 | Relative paths work under a subpath (GitHub Pages layout) | grep `(href|src)="/` in all HTML returns nothing; repo served as `/josefine-0-2/` from a parent dir: 3/3 pages 200 and every referenced asset (css, js, config, favicon, both SVGs, privacy.html, index.html anchors) 200; same 11/11 at domain root | pass |
+
 ## Manual / browser checks (not run in this sandbox — no browser available)
 
 Steps to run locally after `python3 -m http.server 8080`:
 
 | # | Check | Steps | Result |
 |---|---|---|---|
-| 20 | Keyboard navigation | Tab from top: skip link appears and works; all nav links, card buttons, FAQ summaries, form controls, dialog reachable; visible focus ring everywhere | not run |
-| 21 | Dialog keyboard operation | Open “What to expect” on a card: focus moves into dialog, Esc closes, focus returns to the opener; backdrop click closes | not run |
-| 22 | Form errors | Click Next with nothing selected: error text appears, `aria-invalid` set, focus moves to first invalid field; enter a past date and an invalid email: errors appear and are announced | not run |
-| 23 | Timezone display | Step 3: “Detect my timezone” fills the select; the line “Selected timezone: … current time there: …” updates on change | not run |
-| 24 | Summary + simulate + reset | Complete the wizard: summary lists all values; “Simulate request” shows “Demo only — nothing has been sent or booked” + sample confirmation; Reset clears everything and returns to step 1 | not run |
-| 25 | No persistence | Fill the form, refresh the page: all fields and the result are gone; check DevTools → Application: no localStorage/sessionStorage/cookies entries for the origin | not run |
-| 26 | Guide widget in browser | Ask a format question and an off-topic question in the UI; “Clear conversation” empties the log; refresh clears it | not run (logic covered by check 19) |
-| 27 | Mobile widths 360 / 390 / 768 / 1440 px | Resize or DevTools device emulation: no horizontal scrollbar, cards stack, nav wraps, hero art hidden below 48em | not run |
-| 28 | Reduced motion | Emulate `prefers-reduced-motion: reduce`: smooth scrolling off, no transitions | not run (CSS rule verified statically in check 13) |
-| 29 | Console errors | Open both pages with DevTools console open: expect zero errors | not run |
-| 30 | No network calls in browser | DevTools Network tab while loading and using both pages: only same-origin requests (the site’s own files); zero third-party requests | not run (static scan covered by check 7) |
+| 21 | Keyboard navigation | Tab from top: skip link appears and works; all nav links, card buttons, FAQ summaries, form controls, dialog reachable; visible focus ring everywhere | not run |
+| 22 | Dialog keyboard operation | Open “What to expect” on a card: focus moves into dialog, Esc closes, focus returns to the opener; backdrop click closes | not run |
+| 23 | Form errors | Click Next with nothing selected: error text appears, `aria-invalid` set, focus moves to first invalid field; enter a past date and an invalid email: errors appear and are announced | not run |
+| 24 | Timezone display | Step 3: “Detect my timezone” fills the select; the line “Selected timezone: … current time there: …” updates on change | not run |
+| 25 | Summary + simulate + reset | Complete the wizard: summary lists all values; “Simulate request” shows “Demo only — nothing has been sent or booked” + sample confirmation; Reset clears everything and returns to step 1 | not run |
+| 26 | No persistence | Fill the form, refresh the page: all fields and the result are gone; check DevTools → Application: no localStorage/sessionStorage/cookies entries for the origin | not run |
+| 27 | Guide widget in browser | Ask a format question and an off-topic question in the UI; “Clear conversation” empties the log; refresh clears it | not run (logic covered by check 19) |
+| 28 | Mobile widths 360 / 390 / 768 / 1440 px | Resize or DevTools device emulation: no horizontal scrollbar, cards stack, nav wraps, hero art hidden below 48em | not run |
+| 29 | Reduced motion | Emulate `prefers-reduced-motion: reduce`: smooth scrolling off, no transitions | not run (CSS rule verified statically in check 13) |
+| 30 | Console errors | Open both pages with DevTools console open: expect zero errors | not run |
+| 31 | No network calls in browser | DevTools Network tab while loading and using both pages: only same-origin requests (the site’s own files); zero third-party requests | not run (static scan covered by check 7) |
 
 ## Known limitations
 

@@ -10,7 +10,7 @@ A calm, static concept demo for **Josie Stargazer** (readings and meditation, so
 python3 -m http.server 8080
 ```
 
-Then open <http://localhost:8080/>. No build step, no dependencies, no external requests (fonts, CDNs, analytics, embeds are all absent on purpose). Root-relative paths (`/styles.css`, …) require serving from the repo root — do not open the files via `file://`.
+Then open <http://localhost:8080/>. No build step, no dependencies, no external requests (fonts, CDNs, analytics, embeds are all absent on purpose). All links and assets use **relative paths**, so the site renders correctly from a domain root, from a subpath (e.g. the GitHub Pages project URL `…github.io/josefine-0-2/`), and via the local server — but not via `file://`.
 
 ## Files
 

@@ -4,8 +4,10 @@
 
 ## Pages
 
-- / : home with hero, session formats, request wizard (in-memory demo), FAQ with a local "Session guide — demo" helper, about and contact.
-- /privacy.html : draft privacy page with owner/legal placeholders.
+- index.html : home with hero, session formats, request wizard (in-memory demo), FAQ with a local "Session guide — demo" helper, about and contact.
+- privacy.html : draft privacy page with owner/legal placeholders.
+
+All links and assets are relative, so the site works both from a domain root and from a subpath (e.g. a GitHub Pages project URL like /josefine-0-2/).
 
 ## Contact
 
