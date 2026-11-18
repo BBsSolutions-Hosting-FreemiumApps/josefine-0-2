@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="t d">
+  <title id="t">Scene placeholder</title>
+  <desc id="d">Calm placeholder landscape where an owner-licensed image will be placed. [OWNER-LICENSED IMAGE]</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6efe1"/>
+      <stop offset="1" stop-color="#e9dcc4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="930" cy="190" r="70" fill="#c9a24b" opacity="0.8"/>
+  <circle cx="300" cy="140" r="4" fill="#573a52" opacity="0.5"/>
+  <circle cx="420" cy="90" r="3" fill="#573a52" opacity="0.5"/>
+  <circle cx="620" cy="150" r="3.5" fill="#573a52" opacity="0.45"/>
+  <circle cx="760" cy="80" r="2.5" fill="#573a52" opacity="0.5"/>
+  <path d="M0 560 C220 470 420 520 600 500 C820 475 1000 540 1200 500 L1200 800 L0 800 Z" fill="#d8c7a8"/>
+  <path d="M0 640 C260 560 480 620 720 590 C920 565 1080 620 1200 600 L1200 800 L0 800 Z" fill="#c9b48f"/>
+  <text x="600" y="730" text-anchor="middle" font-family="system-ui, sans-serif" font-size="34" fill="#6a5c68">[OWNER-LICENSED IMAGE]</text>
+</svg>
