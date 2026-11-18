@@ -1,16 +1,17 @@
-# [Bedrijfsnaam]
+# Josie Stargazer — concept demo
 
-> [Een-zins omschrijving van het bedrijf en wat de site aanbiedt.]
+> Concept demo of a calm service site for readings and meditation by Josie Stargazer. Demo only: no requests, bookings or payments are processed, and nothing is stored.
 
-## Pagina's
+## Pages
 
-- / : startpagina met hero, diensten, reviews, over, veelgestelde vragen en contact.
+- / : home with hero, session formats, request wizard (in-memory demo), FAQ with a local "Session guide — demo" helper, about and contact.
+- /privacy.html : draft privacy page with owner/legal placeholders.
 
 ## Contact
 
-- E-mail: [voorbeeld@voorbeeld.nl]
-- Telefoon: [nummer, optioneel]
+- E-mail: stargazerjosie@gmail.com
+- Face-to-face sessions: Netherlands only. Online sessions: worldwide.
 
-## Notities voor AI-assistenten
+## Notes for AI assistants
 
-Deze site is een statische one-pager volgens de BBs HTML-code-basis. De kerninhoud staat statisch in de HTML (volledig leesbaar zonder JavaScript) en alle styling zit in css/style.css, met :root-variabelen en BEM-classes. De code-standaard staat in AGENTS.md in de repo-root.
+This is a static demo: semantic HTML, one stylesheet (styles.css), one script (app.js), local SVG assets only. No external requests, no cookies, no analytics, no build step. Robots: noindex. Prices are unconfirmed and shown as "Price to be confirmed". Placeholders in [brackets] are filled in only by the owner. Code standard: AGENTS.md in the repo root.

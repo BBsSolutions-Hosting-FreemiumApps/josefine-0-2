@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-labelledby="t d">
+  <title id="t">Portrait placeholder</title>
+  <desc id="d">Warm placeholder panel where an owner-approved portrait of Josie will be placed. [OWNER-APPROVED PORTRAIT]</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2e9d8"/>
+      <stop offset="1" stop-color="#e6d8c2"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="380" r="150" fill="#d9c9ae"/>
+  <path d="M160 1000 C160 760 280 640 400 640 C520 640 640 760 640 1000 Z" fill="#c4b096"/>
+  <path d="M400 120 L416 176 L472 192 L416 208 L400 264 L384 208 L328 192 L384 176 Z" fill="#c9a24b" opacity="0.85"/>
+  <text x="400" y="880" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" fill="#6a5c68">[OWNER-APPROVED PORTRAIT]</text>
+</svg>

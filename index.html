@@ -1,58 +1,59 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Startpagina — [Bedrijfsnaam]</title>
-  <meta name="description" content="[Korte omschrijving van het bedrijf en het aanbod, maximaal circa 155 tekens.]">
-  <!-- Head-checklist per pagina: absolute canonical, og:url, og:image (1200x630 in /assets/), og:locale, twitter:card, favicon.ico + apple-touch-icon per klant -->
-  <link rel="canonical" href="[https://sitedomein.nl/]">
-  <meta property="og:title" content="[Bedrijfsnaam]">
-  <meta property="og:description" content="[Korte omschrijving.]">
+  <meta name="color-scheme" content="light">
+  <title>Readings and meditation, at your pace — Josie Stargazer (concept demo)</title>
+  <meta name="description" content="Concept demo: readings and meditation with Josie Stargazer — video call, prerecorded video, face to face in the Netherlands, or meditation. No requests are sent.">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- Production only, after owner approval: add the absolute canonical, og:url and og:image (1200x630) with the real production domain. This demo stays noindex; no domain is assumed or claimed to be available. -->
+  <meta property="og:title" content="Readings and meditation, at your pace — Josie Stargazer (concept demo)">
+  <meta property="og:description" content="Concept demo: personal readings and meditation by Josie Stargazer. No requests are sent from this site.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="[https://sitedomein.nl/]">
-  <meta property="og:image" content="[https://sitedomein.nl/assets/og-image.jpg]">
-  <meta property="og:locale" content="nl_NL">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="css/style.css">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <noscript><style>.js-only { display: none !important; }</style></noscript>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "[Bedrijfsnaam]",
-    "description": "[Korte omschrijving, identiek aan de meta description.]",
-    "email": "[e-mailadres]",
-    "telephone": "[telefoonnummer]",
-    "url": "[https://sitedomein.nl/]",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "[Straat en huisnummer]",
-      "postalCode": "[1234 AB]",
-      "addressLocality": "[Plaats]",
-      "addressCountry": "NL"
-    }
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
+    "@graph": [
       {
-        "@type": "Question",
-        "name": "[Vraag 1?]",
-        "acceptedAnswer": { "@type": "Answer", "text": "[Antwoord op vraag 1.]" }
+        "@type": "Person",
+        "@id": "#josie-stargazer",
+        "name": "Josie Stargazer",
+        "email": "mailto:stargazerjosie@gmail.com",
+        "description": "Josie Stargazer offers personal readings and meditation sessions by video call, prerecorded video or face to face in the Netherlands. Readings are a moment of personal reflection, not predictions."
       },
       {
-        "@type": "Question",
-        "name": "[Vraag 2?]",
-        "acceptedAnswer": { "@type": "Answer", "text": "[Antwoord op vraag 2.]" }
+        "@type": "Service",
+        "name": "Video-call reading",
+        "serviceType": "Personal reading",
+        "provider": { "@id": "#josie-stargazer" },
+        "description": "Live one-to-one reading over video call, possible from anywhere in the world."
       },
       {
-        "@type": "Question",
-        "name": "[Vraag 3?]",
-        "acceptedAnswer": { "@type": "Answer", "text": "[Antwoord op vraag 3.]" }
+        "@type": "Service",
+        "name": "Prerecorded reading",
+        "serviceType": "Personal reading",
+        "provider": { "@id": "#josie-stargazer" },
+        "description": "A personal prerecorded video reading, including a short one-card daycard option."
+      },
+      {
+        "@type": "Service",
+        "name": "Face-to-face reading in the Netherlands",
+        "serviceType": "Personal reading",
+        "provider": { "@id": "#josie-stargazer" },
+        "description": "In-person reading in the Netherlands, optionally as an outdoor walking reading or coaching session."
+      },
+      {
+        "@type": "Service",
+        "name": "Meditation session",
+        "serviceType": "Meditation session",
+        "provider": { "@id": "#josie-stargazer" },
+        "description": "Meditation individually or in a small group, online or in person."
       }
     ]
   }
@@ -60,17 +61,23 @@
 </head>
 <body>
 
-  <a class="skip-link" href="#main">Direct naar inhoud</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <aside class="notice" aria-label="Demo notice">
+    <div class="container">
+      <p>Concept demo — no requests are sent. Nothing on this page is booked, stored or paid for.</p>
+    </div>
+  </aside>
 
   <!-- header:start -->
   <header class="site-header">
     <div class="container site-header__inner">
-      <a class="site-header__brand" href="#main">[Bedrijfsnaam]</a>
-      <nav class="site-nav" aria-label="Hoofdnavigatie">
-        <a class="site-nav__link" href="#diensten">Diensten</a>
-        <a class="site-nav__link" href="#over">Over</a>
-        <a class="site-nav__link" href="#faq">Veelgestelde vragen</a>
-        <a class="site-nav__link site-nav__link--cta btn btn--primary" href="#contact">Contact</a>
+      <a class="site-header__brand" href="/">Josie Stargazer</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="site-nav__link" href="#sessions">Sessions</a>
+        <a class="site-nav__link" href="#about">About</a>
+        <a class="site-nav__link" href="#faq">FAQ</a>
+        <a class="site-nav__link site-nav__link--cta btn btn--primary" href="#request">Request a session</a>
       </nav>
     </div>
   </header>
@@ -79,91 +86,317 @@
   <main id="main">
 
     <section class="hero" id="hero" data-section="hero">
-      <div class="container">
-        <h1 class="hero__title">[Hoofdbelofte in een zinnige zin]</h1>
-        <p class="hero__subtitle">[Korte toelichting: wat doe je en voor wie. Een tot twee zinnen, statisch in de HTML.]</p>
-        <a class="btn btn--primary" href="#contact">Neem contact op</a>
+      <svg class="hero__art" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+        <circle cx="200" cy="200" r="150" fill="#fffdf8" stroke="#e4dac6" stroke-width="2"/>
+        <path d="M230 90 A120 120 0 1 0 230 310 A95 95 0 1 1 230 90 Z" fill="#573a52" opacity="0.85"/>
+        <path d="M300 80 L306 96 L322 102 L306 108 L300 124 L294 108 L278 102 L294 96 Z" fill="#c9a24b"/>
+        <circle cx="120" cy="90" r="4" fill="#c9a24b"/>
+        <circle cx="90" cy="300" r="3" fill="#573a52" opacity="0.6"/>
+        <circle cx="330" cy="300" r="3.5" fill="#573a52" opacity="0.5"/>
+      </svg>
+      <div class="container hero__inner">
+        <h1 class="hero__title">Readings and meditation, at your pace</h1>
+        <p class="hero__subtitle">Josie Stargazer offers personal readings and meditation — by video call, as a prerecorded video, face to face in the Netherlands, or as an outdoor walking session. A reading is a quiet moment of personal reflection: you bring a question, and you look at it together.</p>
+        <p class="hero__demo">Concept demo — no requests are sent</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#sessions">Explore sessions</a>
+          <a class="btn btn--ghost" href="#request">Request a session</a>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="diensten" data-section="services">
+    <section class="section" id="sessions" data-section="services">
       <div class="container">
-        <h2 class="section__title">Diensten</h2>
+        <h2 class="section__title">Sessions — choose a format</h2>
+        <p class="section__intro">Four ways to work together. Prices are confirmed personally by Josie, so this demo shows “Price to be confirmed” for every format until the owner approves the rates.</p>
         <div class="cards">
           <article class="card">
-            <h3 class="card__title">[Dienst 1]</h3>
-            <p class="card__text">[Korte omschrijving van deze dienst, twee tot drie zinnen.]</p>
+            <h3 class="card__title">Video-call reading</h3>
+            <p class="card__text">A live one-to-one reading over video call. You bring one clear question, and together you explore it with intuition and cards as a mirror.</p>
+            <ul class="card__facts">
+              <li>Live, one-to-one, online</li>
+              <li>Possible from anywhere in the world</li>
+            </ul>
+            <p class="card__price" data-price-key="online-from">Price to be confirmed</p>
+            <div class="card__actions">
+              <a class="btn btn--primary" href="#request" data-service-link="reading" data-format-link="video-call">Request this format</a>
+              <button class="btn btn--ghost js-only" type="button" data-dialog="reading-video">What to expect</button>
+            </div>
           </article>
           <article class="card">
-            <h3 class="card__title">[Dienst 2]</h3>
-            <p class="card__text">[Korte omschrijving van deze dienst, twee tot drie zinnen.]</p>
+            <h3 class="card__title">Prerecorded reading</h3>
+            <p class="card__text">A personal video reading recorded for you, so you can watch it whenever it suits you. The one-card, one-minute daycard is a short daily reflection.</p>
+            <ul class="card__facts">
+              <li>Private video, recorded for you</li>
+              <li>Watch at your own pace, online</li>
+            </ul>
+            <p class="card__price" data-price-key="daycard-prerecorded">Price to be confirmed</p>
+            <div class="card__actions">
+              <a class="btn btn--primary" href="#request" data-service-link="reading" data-format-link="prerecorded">Request this format</a>
+              <button class="btn btn--ghost js-only" type="button" data-dialog="reading-prerecorded">What to expect</button>
+            </div>
           </article>
           <article class="card">
-            <h3 class="card__title">[Dienst 3]</h3>
-            <p class="card__text">[Korte omschrijving van deze dienst, twee tot drie zinnen.]</p>
+            <h3 class="card__title">Face-to-face reading</h3>
+            <p class="card__text">An in-person reading at a quiet spot in the Netherlands, approximately 30 to 60 minutes. An outdoor walking reading or coaching session is possible as an option.</p>
+            <ul class="card__facts">
+              <li>In person — Netherlands only</li>
+              <li>Optional outdoor walking session</li>
+            </ul>
+            <p class="card__price" data-price-key="reading-face-to-face">Price to be confirmed</p>
+            <div class="card__actions">
+              <a class="btn btn--primary" href="#request" data-service-link="reading" data-format-link="face-to-face">Request this format</a>
+              <button class="btn btn--ghost js-only" type="button" data-dialog="reading-face-to-face">What to expect</button>
+            </div>
+          </article>
+          <article class="card">
+            <h3 class="card__title">Meditation</h3>
+            <p class="card__text">Learn to meditate, ground and breathe — at your own pace. Sessions are custom-made, individually or in a small group, online or in person.</p>
+            <ul class="card__facts">
+              <li>Individual or small group</li>
+              <li>Online worldwide, or in person in the Netherlands</li>
+            </ul>
+            <p class="card__price" data-price-key="meditation">Price to be confirmed</p>
+            <div class="card__actions">
+              <a class="btn btn--primary" href="#request" data-service-link="meditation" data-format-link="meditation-online-individual">Request this format</a>
+              <button class="btn btn--ghost js-only" type="button" data-dialog="meditation">What to expect</button>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section section--alt" id="reviews" data-section="reviews">
+    <section class="section section--alt" id="how" data-section="text">
       <div class="container">
-        <h2 class="section__title">Wat klanten zeggen</h2>
-        <div class="reviews">
-          <figure class="review">
-            <blockquote class="review__quote">
-              <p>[Kernachtig citaat van de klant over het resultaat.]</p>
-            </blockquote>
-            <figcaption class="review__author">[Klantnaam], [bedrijf of plaats]</figcaption>
-          </figure>
-          <figure class="review">
-            <blockquote class="review__quote">
-              <p>[Tweede klantcitaat, maximaal twee tot drie zinnen.]</p>
-            </blockquote>
-            <figcaption class="review__author">[Klantnaam], [bedrijf of plaats]</figcaption>
-          </figure>
-          <figure class="review">
-            <blockquote class="review__quote">
-              <p>[Derde klantcitaat, of vervang dit blok door kerncijfers.]</p>
-            </blockquote>
-            <figcaption class="review__author">[Klantnaam], [bedrijf of plaats]</figcaption>
-          </figure>
+        <h2 class="section__title">How a request works</h2>
+        <ol class="steps-list">
+          <li>
+            <span class="steps-list__num" aria-hidden="true">1</span>
+            <h3>Choose</h3>
+            <p>Pick the session format that suits you in the overview above.</p>
+          </li>
+          <li>
+            <span class="steps-list__num" aria-hidden="true">2</span>
+            <h3>Request</h3>
+            <p>Send a short request with your preferred date and time. This is a request — not a booking.</p>
+          </li>
+          <li>
+            <span class="steps-list__num" aria-hidden="true">3</span>
+            <h3>Confirm</h3>
+            <p>Josie confirms the details with you personally by email.</p>
+          </li>
+        </ol>
+        <div class="faq" style="margin-top: 2rem; max-width: 48rem;">
+          <details class="faq__item">
+            <summary>What happens with my request — and what should I not send?</summary>
+            <p class="faq__answer">In this demo nothing is sent at all: the form works only in memory and refreshing the page clears it. In the real service, share only your name, email, preferred date and time, and an optional short practical note. Please do not include sensitive personal information — no birth dates, health details, documents, relationship histories, religious details or payment information. See the <a href="/privacy.html">draft privacy page</a>.</p>
+          </details>
         </div>
+        <figure class="about__media" style="margin-top: 2rem; max-width: 36rem;">
+          <img src="/assets/scene-placeholder.svg" width="1200" height="800" alt="Placeholder for a calm landscape photo — an owner-licensed image will be placed here" loading="lazy" decoding="async">
+          <figcaption>[OWNER-LICENSED IMAGE] — owner-licensed photo goes here</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="section" id="over" data-section="about">
+    <section class="section" id="about" data-section="about">
       <div class="container">
-        <h2 class="section__title">Over [Bedrijfsnaam]</h2>
-        <p>[Kerninhoud staat altijd statisch in de HTML, ook zonder JavaScript. Vervang deze alinea door het echte verhaal.]</p>
+        <h2 class="section__title">About Josie</h2>
+        <div class="about__grid">
+          <div>
+            <p>Josie Stargazer offers readings and meditation sessions at your own pace — online from anywhere in the world, or face to face in the Netherlands.</p>
+            <p>[OWNER-APPROVED BIO] — Josie's own approved introduction goes here. Until the owner approves it, no biography, qualifications, town or business details are stated on this site.</p>
+            <p>Readings are offered as a quiet moment of personal reflection. You can bring questions about your life path, career, soul mission, relationships or spiritual path; Josie works with intuition and cards as a mirror. A reading is not a prediction, not medical, legal or financial advice, and no outcome is guaranteed.</p>
+          </div>
+          <figure class="about__media">
+            <img src="/assets/portrait-placeholder.svg" width="800" height="1000" alt="Placeholder portrait — an owner-approved portrait of Josie will be placed here" loading="lazy" decoding="async">
+            <figcaption>[OWNER-APPROVED PORTRAIT] — owner-approved portrait goes here</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
     <section class="section section--alt" id="faq" data-section="faq">
       <div class="container">
-        <h2 class="section__title">Veelgestelde vragen</h2>
+        <h2 class="section__title">Frequently asked questions</h2>
         <div class="faq">
           <details class="faq__item">
-            <summary>[Vraag 1?]</summary>
-            <p class="faq__answer">[Antwoord op vraag 1.]</p>
+            <summary>Which session formats can I choose?</summary>
+            <p class="faq__answer">Readings are possible by video call, as a prerecorded video, face to face in the Netherlands, or as an outdoor walking reading/coaching session. Meditation is offered individually or in a small group, online or in person.</p>
           </details>
           <details class="faq__item">
-            <summary>[Vraag 2?]</summary>
-            <p class="faq__answer">[Antwoord op vraag 2.]</p>
+            <summary>Where can face-to-face sessions take place?</summary>
+            <p class="faq__answer">Face-to-face readings are available in the Netherlands only; no town or address is published. Online sessions — video call, prerecorded video or meditation — are possible from anywhere in the world.</p>
           </details>
           <details class="faq__item">
-            <summary>[Vraag 3?]</summary>
-            <p class="faq__answer">[Antwoord op vraag 3.]</p>
+            <summary>How do I request a session?</summary>
+            <p class="faq__answer">Use the request form below, or email <a href="mailto:stargazerjosie@gmail.com">stargazerjosie@gmail.com</a> with your preferred date and time. A request is not a booking: Josie confirms the details with you personally.</p>
           </details>
+          <details class="faq__item">
+            <summary>What does a session cost?</summary>
+            <p class="faq__answer">Prices are confirmed personally by Josie. This demo shows “Price to be confirmed” for every format until the owner approves the rates; no prices are invented here.</p>
+          </details>
+          <details class="faq__item">
+            <summary>What should I prepare, and what should I not send?</summary>
+            <p class="faq__answer">Just your name, email, preferred time and an optional short practical note. Please do not include sensitive personal information such as birth dates, health details, documents or payment information.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Are readings predictions?</summary>
+            <p class="faq__answer">No. A reading is a moment of personal reflection and perspective — not a prediction, not medical, legal or financial advice, and no outcome is guaranteed.</p>
+          </details>
+        </div>
+
+        <div class="guide" id="guide">
+          <h3 class="guide__title">Session guide — demo</h3>
+          <p class="guide__disclaimer">This local demo helper only answers questions about session formats, Netherlands/international online availability, the request process, privacy and contact. It is not a spiritual advisor and cannot give readings, predictions or advice. Nothing you type is stored or sent.</p>
+          <form id="guide-form" class="guide__form" novalidate>
+            <div class="form__field">
+              <label class="form__label" for="guide-question">Your question</label>
+              <input class="form__input" type="text" id="guide-question" name="guide-question" autocomplete="off" aria-describedby="err-guide-question">
+              <p class="form__error" id="err-guide-question" aria-live="polite"></p>
+            </div>
+            <button class="btn btn--primary" type="submit">Ask</button>
+          </form>
+          <ul class="guide__log" id="guide-log" aria-live="polite"></ul>
+          <button type="button" class="btn btn--ghost guide__clear js-only" id="guide-clear">Clear conversation</button>
         </div>
       </div>
     </section>
 
-    <section class="section section--accent" id="contact" data-section="contact">
+    <section class="section" id="request" data-section="form">
+      <div class="container">
+        <h2 class="section__title">Request a session</h2>
+        <p class="section__intro">Prepare a session request step by step. <strong>Concept demo — no requests are sent:</strong> the form works only in memory, no availability is checked and no booking is made. Prefer email? Write to <a href="mailto:stargazerjosie@gmail.com">stargazerjosie@gmail.com</a>.</p>
+
+        <form id="request-form" class="wizard" novalidate aria-describedby="form-demo-note">
+          <p class="wizard__note" id="form-demo-note">Concept demo — no requests are sent. This form works only in memory: nothing is stored, and refreshing the page clears everything.</p>
+
+          <ol class="wizard__steps" aria-label="Request steps">
+            <li data-step="1">1. Service</li>
+            <li data-step="2">2. Format</li>
+            <li data-step="3">3. Date &amp; time</li>
+            <li data-step="4">4. Your details</li>
+            <li data-step="5">5. Summary</li>
+          </ol>
+
+          <fieldset data-step="1" aria-describedby="err-service">
+            <legend>1. Which service would you like?</legend>
+            <div class="choices">
+              <label class="choice">
+                <input type="radio" name="service" value="reading" required>
+                <span class="choice__label">Reading</span>
+                <span class="choice__desc">Video call, prerecorded video, face to face in the Netherlands, or an outdoor walk.</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="service" value="meditation">
+                <span class="choice__label">Meditation</span>
+                <span class="choice__desc">Individual or small group, online or in person.</span>
+              </label>
+            </div>
+            <p class="form__error" id="err-service" aria-live="polite"></p>
+          </fieldset>
+
+          <fieldset data-step="2" hidden>
+            <legend>2. Which format?</legend>
+            <div class="form__field">
+              <label class="form__label" for="format">Format</label>
+              <select class="form__select" id="format" name="format" required aria-describedby="hint-format err-format">
+                <option value="">Choose a format…</option>
+                <optgroup label="Reading formats">
+                  <option value="video-call">Video call — live online, worldwide</option>
+                  <option value="prerecorded">Prerecorded personal video</option>
+                  <option value="face-to-face">Face-to-face in the Netherlands</option>
+                  <option value="walking">Outdoor walking reading/coaching (Netherlands)</option>
+                </optgroup>
+                <optgroup label="Meditation formats">
+                  <option value="meditation-online-individual">Online — individual</option>
+                  <option value="meditation-online-group">Online — small group</option>
+                  <option value="meditation-inperson-individual">In person — individual (Netherlands)</option>
+                  <option value="meditation-inperson-group">In person — small group (Netherlands)</option>
+                </optgroup>
+              </select>
+              <span class="form__hint" id="hint-format">Face-to-face and outdoor formats are available in the Netherlands only; online formats are possible worldwide.</span>
+              <p class="form__error" id="err-format" aria-live="polite"></p>
+            </div>
+          </fieldset>
+
+          <fieldset data-step="3" hidden>
+            <legend>3. Preferred date, time and your timezone</legend>
+            <div class="form__field">
+              <label class="form__label" for="preferred-date">Preferred date (a request, not a booking)</label>
+              <input class="form__input" type="date" id="preferred-date" name="preferred-date" required aria-describedby="hint-date err-preferred-date">
+              <span class="form__hint" id="hint-date">A request only — no availability is checked and nothing is booked.</span>
+              <p class="form__error" id="err-preferred-date" aria-live="polite"></p>
+            </div>
+            <div class="form__field">
+              <label class="form__label" for="preferred-time">Preferred time (optional)</label>
+              <input class="form__input" type="time" id="preferred-time" name="preferred-time" aria-describedby="err-preferred-time">
+              <p class="form__error" id="err-preferred-time" aria-live="polite"></p>
+            </div>
+            <div class="form__field">
+              <label class="form__label" for="timezone">Your timezone</label>
+              <select class="form__select" id="timezone" name="timezone" required aria-describedby="err-timezone"></select>
+              <button type="button" class="btn btn--ghost js-only" id="detect-timezone">Detect my timezone</button>
+              <p class="form__hint" id="timezone-output" aria-live="polite"></p>
+              <p class="form__error" id="err-timezone" aria-live="polite"></p>
+            </div>
+          </fieldset>
+
+          <fieldset data-step="4" hidden>
+            <legend>4. Your details</legend>
+            <div class="form__field">
+              <label class="form__label" for="name">Name</label>
+              <input class="form__input" type="text" id="name" name="name" autocomplete="name" required aria-describedby="err-name">
+              <p class="form__error" id="err-name" aria-live="polite"></p>
+            </div>
+            <div class="form__field">
+              <label class="form__label" for="email">Email</label>
+              <input class="form__input" type="email" id="email" name="email" autocomplete="email" required aria-describedby="err-email">
+              <p class="form__error" id="err-email" aria-live="polite"></p>
+            </div>
+            <div class="form__field">
+              <label class="form__label" for="note">Short practical note (optional)</label>
+              <textarea class="form__textarea" id="note" name="note" maxlength="500" aria-describedby="hint-note err-note"></textarea>
+              <span class="form__hint" id="hint-note">For example: “evenings work best for me”. Please do not include sensitive personal information — no birth dates, health details, documents, relationship histories, religious details or payment information.</span>
+              <p class="form__error" id="err-note" aria-live="polite"></p>
+            </div>
+          </fieldset>
+
+          <fieldset data-step="5" hidden>
+            <legend>5. Summary — check your request</legend>
+            <p class="form__hint">This is a request only. No availability is checked and no booking is made.</p>
+            <div class="summary" id="request-summary"></div>
+          </fieldset>
+
+          <div class="wizard__actions">
+            <button type="button" class="btn btn--ghost" id="btn-back" hidden>Back</button>
+            <button type="button" class="btn btn--primary" id="btn-next">Next</button>
+            <button type="button" class="btn btn--primary" id="btn-simulate" hidden>Simulate request</button>
+            <button type="button" class="btn btn--ghost" id="btn-reset">Reset</button>
+          </div>
+
+          <div class="result" id="request-result" hidden role="status">
+            <h3 class="result__title" id="result-headline"></h3>
+            <p id="result-sample"></p>
+          </div>
+        </form>
+        <noscript>
+          <p>Without JavaScript the step-by-step form is not available — email <a href="mailto:stargazerjosie@gmail.com">stargazerjosie@gmail.com</a> instead. The rest of this page works fully without JavaScript.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="contact" data-section="contact">
       <div class="container">
         <h2 class="section__title">Contact</h2>
-        <p>[Telefoonnummer, e-mailadres of werkgebied. Werkt zonder JavaScript.]</p>
-        <a class="btn btn--primary" href="mailto:[e-mailadres]">Stuur een e-mail</a>
+        <p>Send a request with the form above, or email Josie directly:</p>
+        <p><a class="btn btn--primary" href="mailto:stargazerjosie@gmail.com">stargazerjosie@gmail.com</a></p>
+        <ul class="contact__list">
+          <li>Face-to-face readings and in-person meditation: <strong>Netherlands only</strong>. Online sessions: worldwide.</li>
+          <li>Instagram / Facebook: <strong>@josiestargazer</strong> — profile links are disabled in this demo until the URLs are verified.</li>
+          <li>This demo never sends email from the form and never processes payments.</li>
+        </ul>
+        <!-- [VERIFIED_INSTAGRAM_URL] and [VERIFIED_FACEBOOK_URL] stay disabled until the owner confirms the real profile URLs (see config.example.js). -->
       </div>
     </section>
 
@@ -172,11 +405,22 @@
   <!-- footer:start -->
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <p class="site-footer__text">[Jaar] [Bedrijfsnaam] · [vestigingsadres]</p>
-      <p class="site-footer__text">KvK [kvk-nummer] · [btw-id] · <a href="mailto:[e-mailadres]">[e-mailadres]</a> · <a href="[privacy-url]">Privacy</a></p>
+      <p class="site-footer__text">© 2026 Josie Stargazer · Concept demo — no requests are sent · No cookies, no trackers</p>
+      <p class="site-footer__text"><a href="mailto:stargazerjosie@gmail.com">stargazerjosie@gmail.com</a> · <a href="/privacy.html">Privacy (draft)</a></p>
     </div>
   </footer>
   <!-- footer:end -->
+
+  <dialog id="service-dialog" aria-labelledby="service-dialog-title">
+    <h3 id="service-dialog-title"></h3>
+    <div id="service-dialog-body"></div>
+    <form method="dialog">
+      <button class="btn btn--primary" type="submit">Close</button>
+    </form>
+  </dialog>
+
+  <script src="/config.example.js" defer></script>
+  <script src="/app.js" defer></script>
 
 </body>
 </html>

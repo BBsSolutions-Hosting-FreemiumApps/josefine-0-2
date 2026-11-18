@@ -1,4 +1,8 @@
+# Concept demo: nothing on this site should be indexed.
 User-agent: *
-Allow: /
-# Per klant activeren met het productiedomein:
-# Sitemap: https://sitedomein.nl/sitemap.xml
+Disallow: /
+
+# Production (only after owner approval and a real domain):
+# User-agent: *
+# Allow: /
+# Sitemap: https://<production-domain>/sitemap.xml
