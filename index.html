@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Startpagina — [Bedrijfsnaam]</title>
+  <meta name="description" content="[Korte omschrijving van het bedrijf en het aanbod, maximaal circa 155 tekens.]">
+  <!-- Head-checklist per pagina: absolute canonical, og:url, og:image (1200x630 in /assets/), og:locale, twitter:card, favicon.ico + apple-touch-icon per klant -->
+  <link rel="canonical" href="[https://sitedomein.nl/]">
+  <meta property="og:title" content="[Bedrijfsnaam]">
+  <meta property="og:description" content="[Korte omschrijving.]">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="[https://sitedomein.nl/]">
+  <meta property="og:image" content="[https://sitedomein.nl/assets/og-image.jpg]">
+  <meta property="og:locale" content="nl_NL">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "[Bedrijfsnaam]",
+    "description": "[Korte omschrijving, identiek aan de meta description.]",
+    "email": "[e-mailadres]",
+    "telephone": "[telefoonnummer]",
+    "url": "[https://sitedomein.nl/]",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "[Straat en huisnummer]",
+      "postalCode": "[1234 AB]",
+      "addressLocality": "[Plaats]",
+      "addressCountry": "NL"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "[Vraag 1?]",
+        "acceptedAnswer": { "@type": "Answer", "text": "[Antwoord op vraag 1.]" }
+      },
+      {
+        "@type": "Question",
+        "name": "[Vraag 2?]",
+        "acceptedAnswer": { "@type": "Answer", "text": "[Antwoord op vraag 2.]" }
+      },
+      {
+        "@type": "Question",
+        "name": "[Vraag 3?]",
+        "acceptedAnswer": { "@type": "Answer", "text": "[Antwoord op vraag 3.]" }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Direct naar inhoud</a>
+
+  <!-- header:start -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__brand" href="#main">[Bedrijfsnaam]</a>
+      <nav class="site-nav" aria-label="Hoofdnavigatie">
+        <a class="site-nav__link" href="#diensten">Diensten</a>
+        <a class="site-nav__link" href="#over">Over</a>
+        <a class="site-nav__link" href="#faq">Veelgestelde vragen</a>
+        <a class="site-nav__link site-nav__link--cta btn btn--primary" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <!-- header:end -->
+
+  <main id="main">
+
+    <section class="hero" id="hero" data-section="hero">
+      <div class="container">
+        <h1 class="hero__title">[Hoofdbelofte in een zinnige zin]</h1>
+        <p class="hero__subtitle">[Korte toelichting: wat doe je en voor wie. Een tot twee zinnen, statisch in de HTML.]</p>
+        <a class="btn btn--primary" href="#contact">Neem contact op</a>
+      </div>
+    </section>
+
+    <section class="section" id="diensten" data-section="services">
+      <div class="container">
+        <h2 class="section__title">Diensten</h2>
+        <div class="cards">
+          <article class="card">
+            <h3 class="card__title">[Dienst 1]</h3>
+            <p class="card__text">[Korte omschrijving van deze dienst, twee tot drie zinnen.]</p>
+          </article>
+          <article class="card">
+            <h3 class="card__title">[Dienst 2]</h3>
+            <p class="card__text">[Korte omschrijving van deze dienst, twee tot drie zinnen.]</p>
+          </article>
+          <article class="card">
+            <h3 class="card__title">[Dienst 3]</h3>
+            <p class="card__text">[Korte omschrijving van deze dienst, twee tot drie zinnen.]</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="reviews" data-section="reviews">
+      <div class="container">
+        <h2 class="section__title">Wat klanten zeggen</h2>
+        <div class="reviews">
+          <figure class="review">
+            <blockquote class="review__quote">
+              <p>[Kernachtig citaat van de klant over het resultaat.]</p>
+            </blockquote>
+            <figcaption class="review__author">[Klantnaam], [bedrijf of plaats]</figcaption>
+          </figure>
+          <figure class="review">
+            <blockquote class="review__quote">
+              <p>[Tweede klantcitaat, maximaal twee tot drie zinnen.]</p>
+            </blockquote>
+            <figcaption class="review__author">[Klantnaam], [bedrijf of plaats]</figcaption>
+          </figure>
+          <figure class="review">
+            <blockquote class="review__quote">
+              <p>[Derde klantcitaat, of vervang dit blok door kerncijfers.]</p>
+            </blockquote>
+            <figcaption class="review__author">[Klantnaam], [bedrijf of plaats]</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="over" data-section="about">
+      <div class="container">
+        <h2 class="section__title">Over [Bedrijfsnaam]</h2>
+        <p>[Kerninhoud staat altijd statisch in de HTML, ook zonder JavaScript. Vervang deze alinea door het echte verhaal.]</p>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="faq" data-section="faq">
+      <div class="container">
+        <h2 class="section__title">Veelgestelde vragen</h2>
+        <div class="faq">
+          <details class="faq__item">
+            <summary>[Vraag 1?]</summary>
+            <p class="faq__answer">[Antwoord op vraag 1.]</p>
+          </details>
+          <details class="faq__item">
+            <summary>[Vraag 2?]</summary>
+            <p class="faq__answer">[Antwoord op vraag 2.]</p>
+          </details>
+          <details class="faq__item">
+            <summary>[Vraag 3?]</summary>
+            <p class="faq__answer">[Antwoord op vraag 3.]</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--accent" id="contact" data-section="contact">
+      <div class="container">
+        <h2 class="section__title">Contact</h2>
+        <p>[Telefoonnummer, e-mailadres of werkgebied. Werkt zonder JavaScript.]</p>
+        <a class="btn btn--primary" href="mailto:[e-mailadres]">Stuur een e-mail</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- footer:start -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__text">[Jaar] [Bedrijfsnaam] · [vestigingsadres]</p>
+      <p class="site-footer__text">KvK [kvk-nummer] · [btw-id] · <a href="mailto:[e-mailadres]">[e-mailadres]</a> · <a href="[privacy-url]">Privacy</a></p>
+    </div>
+  </footer>
+  <!-- footer:end -->
+
+</body>
+</html>

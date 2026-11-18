@@ -1,0 +1,12 @@
+{
+  "name": "BBs Site Template",
+  "image": "mcr.microsoft.com/devcontainers/base:1-ubuntu-24.04",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": {
+      "label": "Site-preview",
+      "onAutoForward": "openPreview"
+    }
+  },
+  "postCreateCommand": "echo 'Klaar. Start een preview met: python3 -m http.server 8000'"
+}

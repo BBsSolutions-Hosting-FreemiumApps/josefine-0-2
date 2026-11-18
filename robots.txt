@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+# Per klant activeren met het productiedomein:
+# Sitemap: https://sitedomein.nl/sitemap.xml

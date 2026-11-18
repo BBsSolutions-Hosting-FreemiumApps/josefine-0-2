@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Voorbeeld: hernoemen naar sitemap.xml en vullen met de absolute
+     productie-URL's van alle indexeerbare pagina's (zonder de 404- en
+     bedankpagina). Zie AGENTS.md, sectie "Sitemap, robots en preview-URL's". -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://sitedomein.nl/</loc>
+  </url>
+</urlset>

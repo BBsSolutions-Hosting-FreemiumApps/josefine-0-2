@@ -1,0 +1,5 @@
+# Cloudflare Pages: alleen het productiedomein is indexeerbaar,
+# niet de preview-URL's op *.pages.dev (voorkomt dubbele content).
+# Let op: GitHub Pages negeert dit bestand; productie draait op Cloudflare Pages.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow

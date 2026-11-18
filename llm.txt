@@ -1,0 +1,16 @@
+# [Bedrijfsnaam]
+
+> [Een-zins omschrijving van het bedrijf en wat de site aanbiedt.]
+
+## Pagina's
+
+- / : startpagina met hero, diensten, reviews, over, veelgestelde vragen en contact.
+
+## Contact
+
+- E-mail: [voorbeeld@voorbeeld.nl]
+- Telefoon: [nummer, optioneel]
+
+## Notities voor AI-assistenten
+
+Deze site is een statische one-pager volgens de BBs HTML-code-basis. De kerninhoud staat statisch in de HTML (volledig leesbaar zonder JavaScript) en alle styling zit in css/style.css, met :root-variabelen en BEM-classes. De code-standaard staat in AGENTS.md in de repo-root.

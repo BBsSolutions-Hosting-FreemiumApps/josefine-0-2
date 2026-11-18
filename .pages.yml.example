@@ -1,0 +1,15 @@
+# ============================================================
+# Pages CMS-config voor klantbewerkingen (pagescms.org).
+# Activeren: hernoem dit bestand naar .pages.yml en installeer de
+# Pages CMS GitHub App. Nodig de klant pas uit nadat tekst en beelden
+# via structured fields zijn gemodelleerd. Opbouw en config blijven bij Ben.
+# Controleer voor activering het actuele schema op
+# https://pagescms.org/docs/configuration/
+# ============================================================
+media:
+  input: assets
+  output: assets
+# Zonder fields opent Pages CMS de volledige HTML in de raw-file editor
+# (incl. head, header en footer). Modelleer tekst en beelden eerst als
+# structured fields: https://pagescms.org/docs/configuration/
+content: []

@@ -1,0 +1,5 @@
+# Voorbeeld: hernoemen naar _redirects (Cloudflare Pages).
+# Inventariseer vóór de domeinkoppeling de URL's van de oude site en leid
+# elke oude URL permanent om (301). Voor hosting op de eigen server geldt
+# .htaccess in plaats van dit bestand. Zie AGENTS.md, sectie "Relaunch".
+# /oude-pagina          /nieuwe-pagina          301

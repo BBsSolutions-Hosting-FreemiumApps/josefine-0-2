@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="canopy">
+  <title>Josefine — Tarot, Nature Coaching &amp; Herbal Guidance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Canopy palette & tokens */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.625rem;
+      --rounded-sm: 0.25rem;
+      --rounded-md: 0.75rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --border-input: 1px solid var(--outline);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+
+      /* 3. Shared tokens */
+      --positive: #366948;
+      --positive-container: #d8efe0;
+      --warning: #8f5822;
+      --focus: #366948;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.5rem, 1.45rem + 3.8vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --figure-size: clamp(1.75rem, 1.4rem + 1.1vw, 2.35rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Accessibility focus */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      font-weight: 600;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+    }
+    .kicker {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--tertiary);
+    }
+    .mono-label {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+
+    /* Header Navigation */
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--border-soft);
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.01em;
+      min-height: 44px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    .nav-link:hover {
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+    }
+    .nav-link.is-cta {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .nav-link.is-cta:hover {
+      background-color: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+
+    /* Hero / Opening Section */
+    .hero-section {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .hero-title {
+      font-size: var(--display-size);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      max-width: 18ch;
+    }
+    .hero-lede {
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+      line-height: 1.6;
+      color: var(--on-surface);
+      max-width: 62ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 0;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-in-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn-leaf {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-leaf:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+    }
+
+    /* Canopy Treatment 2: Almanac Phenology / Practice Rhythm Strip */
+    .season-strip {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .season-meta {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .season-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .season-right {
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: end;
+    }
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded-sm);
+      background-color: var(--surface-container-high);
+      color: var(--secondary);
+    }
+    .season-cell.is-prep {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+    .season-cell.is-peak {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+    }
+    .season-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-sm);
+      display: inline-block;
+    }
+    .legend-swatch.is-prep { background-color: var(--tertiary-container); }
+    .legend-swatch.is-peak { background-color: var(--primary); }
+
+    /* Summary Key Figures Row */
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--figure-size);
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .figure-caption {
+      font-size: 0.9375rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    /* Section framing */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+    }
+
+    /* Canopy Treatment 1: Loam Cards & Single Pale-Leaf Highlight Card */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-lg);
+    }
+    .card.is-leaf-highlight {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .card.is-leaf-highlight h3,
+    .card.is-leaf-highlight .figure-value {
+      color: var(--on-primary-container);
+    }
+    .card.is-leaf-highlight p,
+    .card.is-leaf-highlight .card-list li {
+      color: var(--on-primary-container);
+    }
+    .card-top {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      width: fit-content;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-sm);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .badge-ochre {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .badge-leaf {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .badge-loam {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .card-title {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+    }
+    .card-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .card-price {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--figure-size);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.1;
+    }
+    .card-duration {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .card.is-leaf-highlight .card-duration {
+      color: var(--on-primary-container);
+    }
+    .card-list {
+      margin: 0;
+      padding-left: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.96875rem;
+    }
+    .card-list li {
+      color: var(--on-surface-variant);
+    }
+
+    /* Upcoming Women's Circle Banner */
+    .upcoming-strip {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .upcoming-copy {
+      display: grid;
+      gap: var(--space-xs);
+      max-width: 62ch;
+    }
+    .upcoming-title {
+      font-size: 1.25rem;
+    }
+
+    /* Interactive Practice Lens (4 elements explorer) */
+    .lens-panel {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: var(--space-lg);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .lens-panel:hover {
+      box-shadow: var(--shadow-soft-hover);
+    }
+    .lens-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .lens-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    .lens-tab:hover {
+      background-color: var(--surface-container-high);
+    }
+    .lens-tab[aria-selected="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .lens-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      padding-top: var(--space-sm);
+      border-top: var(--border-soft);
+    }
+    .lens-main {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .lens-heading {
+      font-size: var(--subhead-size);
+    }
+    .lens-meta-box {
+      background-color: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .meta-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .meta-value {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      background-color: var(--background);
+      border-radius: var(--rounded-lg);
+      border: var(--border-soft);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 620px;
+    }
+    thead tr {
+      background-color: var(--surface-container-low);
+      border-bottom: var(--border-soft);
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      padding: var(--space-md);
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--border-soft);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    .td-mono {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Interactive Booking Composer */
+    .booking-wrapper {
+      container-type: inline-size;
+    }
+    .booking-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    @container (max-width: 780px) {
+      .booking-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .interactive-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: var(--space-lg);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .interactive-card:hover {
+      box-shadow: var(--shadow-soft-hover);
+    }
+    .form-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    label.field-label,
+    .group-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--on-surface);
+      background-color: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      transition: box-shadow var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    textarea {
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .option-pills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .tier-btn {
+      text-align: left;
+      display: grid;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background-color: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: background-color var(--dur-short) var(--ease-in-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .tier-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .tier-btn[aria-pressed="true"] {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .tier-btn-title {
+      font-weight: 700;
+      font-size: 0.9375rem;
+    }
+    .tier-btn-meta {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+    }
+    .tier-btn[aria-pressed="true"] .tier-btn-meta {
+      color: var(--on-primary-container);
+    }
+    .checkbox-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      border: var(--border-soft);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .check-pill input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .is-hidden {
+      display: none !important;
+    }
+
+    /* Booking Summary Output Card */
+    .summary-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .summary-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--border-soft);
+    }
+    .summary-price {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--primary);
+    }
+    .brief-preview {
+      background-color: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      display: none;
+    }
+    .status-banner.is-visible {
+      display: block;
+    }
+    .status-banner.is-success {
+      background-color: var(--positive-container);
+      color: var(--on-primary-container);
+    }
+    .status-banner.is-error {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Saved Enquiries List */
+    .saved-panel {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .saved-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .saved-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .saved-item {
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .saved-item-body {
+      display: grid;
+      gap: var(--space-xs);
+      max-width: 60ch;
+    }
+    .empty-state {
+      padding: var(--space-md);
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Channels & Footer */
+    .channel-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .channel-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--primary);
+    }
+    .site-footer {
+      padding-top: var(--space-xl);
+      border-top: var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--secondary);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .lens-content {
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+      .interactive-card,
+      .summary-card {
+        padding: var(--space-lg);
+      }
+      .season-right {
+        justify-items: start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Top Header -->
+    <header class="site-header">
+      <a href="#top" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Josefine · Natuur &amp; Tarieven</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary sections">
+        <a href="#tariffs" class="nav-link">Tariffs</a>
+        <a href="#approach" class="nav-link">Approach</a>
+        <a href="#channels" class="nav-link">Lives &amp; Donations</a>
+        <a href="#book" class="nav-link is-cta">Book a Session</a>
+      </nav>
+    </header>
+
+    <!-- Opening Narrative Block -->
+    <section id="top" class="hero-section">
+      <div class="kicker">Drenthe, Netherlands · International Online · English &amp; Dutch</div>
+      <h1 class="hero-title">Tarot, nature coaching and herbal guidance — grounded in Drenthe</h1>
+      <p class="hero-lede">
+        I work at the meeting point of nature, nourishment, and quiet inner clarity. Whether you are seeking a concise <strong>€7.77 video Tarot reading</strong> on a single question or a deeper <strong>€77.77 face-to-face session in Drenthe</strong> (or via video call internationally), prices are fixed and sessions are arranged directly on request.
+      </p>
+      <div class="hero-actions">
+        <a href="#book" class="btn btn-primary" onclick="selectTierAndJump('coaching-drenthe')">
+          <i data-lucide="calendar-heart" aria-hidden="true"></i>
+          <span>Request a Session</span>
+        </a>
+        <a href="#tariffs" class="btn btn-secondary">
+          <i data-lucide="leaf" aria-hidden="true"></i>
+          <span>Explore Fixed Tariffs</span>
+        </a>
+      </div>
+
+      <!-- Canopy Phenology / Practice Rhythm Strip -->
+      <div class="season-strip" aria-label="Practice rhythm across the year">
+        <div class="season-meta">
+          <span class="mono-label">Year-Round Practice Rhythm · On Request</span>
+          <span class="season-note">Online readings &amp; video sessions run every month; Drenthe outdoor walks bloom spring through autumn, with sheltered indoor/online options in winter.</span>
+        </div>
+        <div class="season-right">
+          <div class="season-cells" role="list" aria-label="Months of the year">
+            <span class="season-cell is-prep" role="listitem" title="January: Online &amp; Sheltered">J</span>
+            <span class="season-cell is-prep" role="listitem" title="February: Online &amp; Sheltered">F</span>
+            <span class="season-cell is-prep" role="listitem" title="March: Early Spring">M</span>
+            <span class="season-cell is-peak" role="listitem" title="April: Drenthe Nature &amp; Online">A</span>
+            <span class="season-cell is-peak" role="listitem" title="May: Drenthe Nature &amp; Online">M</span>
+            <span class="season-cell is-peak" role="listitem" title="June: Drenthe Nature &amp; Online">J</span>
+            <span class="season-cell is-peak" role="listitem" title="July: Drenthe Nature &amp; Online">J</span>
+            <span class="season-cell is-peak" role="listitem" title="August: Drenthe Nature &amp; Online">A</span>
+            <span class="season-cell is-peak" role="listitem" title="September: Drenthe Nature &amp; Online">S</span>
+            <span class="season-cell is-peak" role="listitem" title="October: Autumn Woods &amp; Online">O</span>
+            <span class="season-cell is-prep" role="listitem" title="November: Online &amp; Sheltered">N</span>
+            <span class="season-cell is-prep" role="listitem" title="December: Online &amp; Sheltered">D</span>
+          </div>
+          <div class="season-legend">
+            <span class="legend-item"><span class="legend-swatch is-peak" aria-hidden="true"></span>Drenthe Outdoors + Online</span>
+            <span class="legend-item"><span class="legend-swatch is-prep" aria-hidden="true"></span>Online Video + Sheltered Drenthe</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Practice Figures -->
+      <div class="figures-grid">
+        <div class="figure-card">
+          <span class="mono-label">Short Video Tarot</span>
+          <span class="figure-value">€7.77</span>
+          <span class="figure-caption">1 question · 1–3 cards (max 4) · under 5 min</span>
+        </div>
+        <div class="figure-card">
+          <span class="mono-label">Nature &amp; Life Coaching</span>
+          <span class="figure-value">€77.77</span>
+          <span class="figure-caption">30–60 min · Drenthe face-to-face or video call</span>
+        </div>
+        <div class="figure-card">
+          <span class="mono-label">Lives &amp; Lower Incomes</span>
+          <span class="figure-value">Donation</span>
+          <span class="figure-caption">Instagram, TikTok &amp; YouTube live sessions</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Fixed Tariffs & Offerings -->
+    <section id="tariffs" class="section-block reveal">
+      <div class="section-header">
+        <div class="kicker">Offerings &amp; Price List</div>
+        <h2 class="section-title">Fixed tariffs, booked directly or via social links</h2>
+        <p>
+          All private tariffs are fixed in advance so you always know where you stand. You can prepare a booking request right here on this page, or follow the booking link from my Instagram and TikTok profiles.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <!-- Loam Card 1: €7.77 Video Tarot -->
+        <article class="card">
+          <div class="card-top">
+            <span class="badge badge-ochre">Men &amp; Women · Online Video</span>
+            <h3 class="card-title">Short Video Tarot Reading</h3>
+            <div class="card-price-row">
+              <span class="card-price">€7.77</span>
+              <span class="card-duration">Max 5 minutes · On request</span>
+            </div>
+            <p>
+              A personal, concise video recording dedicated to a single question you are holding right now.
+            </p>
+            <ul class="card-list">
+              <li>1 focused question per reading</li>
+              <li>1 to 3 card spread (up to 4 cards maximum where helpful)</li>
+              <li>Delivered as a short private video (maximum 5 minutes)</li>
+              <li>Open to both men and women, in English or Dutch</li>
+            </ul>
+          </div>
+          <a href="#book" class="btn btn-secondary" onclick="selectTierAndJump('tarot-video')">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            <span>Request €7.77 Reading</span>
+          </a>
+        </article>
+
+        <!-- Pale-Leaf Highlight Card (Single featured card per Canopy rule): €77.77 Nature Coaching -->
+        <article class="card is-leaf-highlight">
+          <div class="card-top">
+            <span class="badge badge-leaf">Primarily Women · Drenthe or Online</span>
+            <h3 class="card-title">Nature Coaching, Herbs &amp; Life Guidance</h3>
+            <div class="card-price-row">
+              <span class="card-price">€77.77</span>
+              <span class="card-duration">30–60 minutes · On request</span>
+            </div>
+            <p>
+              A dedicated one-to-one session outdoors in the nature of Drenthe or via video call internationally — tailored around your life, nourishment, and emotional healing.
+            </p>
+            <ul class="card-list">
+              <li>Face-to-face in Drenthe (NL) or international video call</li>
+              <li>With or without Tarot cards as a reflective mirror</li>
+              <li>Life coaching, nutritional guidance, and herbal advice</li>
+              <li>Optional hoopdance as an embodied coaching instrument</li>
+              <li>Centred on heart, inner child, womb, and trauma healing</li>
+            </ul>
+          </div>
+          <a href="#book" class="btn btn-leaf" onclick="selectTierAndJump('coaching-drenthe')">
+            <i data-lucide="trees" aria-hidden="true"></i>
+            <span>Book €77.77 Session</span>
+          </a>
+        </article>
+
+        <!-- Loam Card 3: Donation-Based Lives -->
+        <article class="card">
+          <div class="card-top">
+            <span class="badge badge-loam">Accessible Support · Lives &amp; Reels</span>
+            <h3 class="card-title">Live Sessions &amp; Donation Basis</h3>
+            <div class="card-price-row">
+              <span class="card-price">Donation</span>
+              <span class="card-duration">Instagram · TikTok · YouTube</span>
+            </div>
+            <p>
+              Alongside private bookings, I host reels and live sessions where you are welcome to tune in and contribute what feels right.
+            </p>
+            <ul class="card-list">
+              <li>Explicitly open on a donation basis for people on lower incomes</li>
+              <li>Hosted via Instagram, TikTok, and YouTube live streams</li>
+              <li>Shared reflections on Tarot, nature, and nourishment</li>
+              <li>Booking links available directly from Instagram and TikTok</li>
+            </ul>
+          </div>
+          <a href="#channels" class="btn btn-secondary">
+            <i data-lucide="heart-handshake" aria-hidden="true"></i>
+            <span>See Live Channels</span>
+          </a>
+        </article>
+      </div>
+
+      <!-- Upcoming Offering: Women's Circle -->
+      <div class="upcoming-strip">
+        <div class="upcoming-copy">
+          <span class="badge badge-ochre">Coming Soon · Future Offering</span>
+          <h3 class="upcoming-title">Women’s Circle (<em>Vrouwencirkel</em>)</h3>
+          <p>
+            A gathering space for women connecting around the heart, inner child, womb, and trauma healing — with nature and nourishment as living elements. This offering is still in preparation; you may leave your interest below to be notified when the first circle opens in Drenthe.
+          </p>
+        </div>
+        <a href="#book" class="btn btn-secondary" onclick="selectTierAndJump('womens-circle')">
+          <i data-lucide="circle-dot" aria-hidden="true"></i>
+          <span>Register Circle Interest</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 2: Approach & Elements -->
+    <section id="approach" class="section-block reveal">
+      <div class="section-header">
+        <div class="kicker">How We Work Together</div>
+        <h2 class="section-title">Nature, nourishment, Tarot and hoopdance — woven around the whole person</h2>
+        <p>
+          Every element in my practice serves as a grounded tool rather than performance. Select an element below to see how it is used, who it is intended for, and how it fits into a session.
+        </p>
+      </div>
+
+      <!-- Interactive Practice Lens -->
+      <div class="lens-panel" role="region" aria-label="Practice element explorer">
+        <div class="lens-tabs" role="tablist" aria-label="Practice elements">
+          <button type="button" class="lens-tab" role="tab" id="tab-tarot" aria-selected="true" aria-controls="lens-tabpanel" onclick="setActiveLens('tarot')">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            <span>Tarot Readings</span>
+          </button>
+          <button type="button" class="lens-tab" role="tab" id="tab-nature" aria-selected="false" aria-controls="lens-tabpanel" onclick="setActiveLens('nature')">
+            <i data-lucide="sprout" aria-hidden="true"></i>
+            <span>Nature, Herbs &amp; Nutrition</span>
+          </button>
+          <button type="button" class="lens-tab" role="tab" id="tab-healing" aria-selected="false" aria-controls="lens-tabpanel" onclick="setActiveLens('healing')">
+            <i data-lucide="heart" aria-hidden="true"></i>
+            <span>Heart, Womb &amp; Inner Child</span>
+          </button>
+          <button type="button" class="lens-tab" role="tab" id="tab-hoop" aria-selected="false" aria-controls="lens-tabpanel" onclick="setActiveLens('hoop')">
+            <i data-lucide="orbit" aria-hidden="true"></i>
+            <span>Hoopdance as Coaching Tool</span>
+          </button>
+        </div>
+
+        <div id="lens-tabpanel" class="lens-content" role="tabpanel" aria-labelledby="tab-tarot">
+          <div class="lens-main">
+            <h3 id="lens-title" class="lens-heading">Tarot as a clear, compassionate mirror</h3>
+            <p id="lens-desc">
+              Short Tarot readings focus on one clear question using 1 to 3 cards (up to 4 cards at most) in a video under five minutes. Cards can also be drawn during a 30–60 minute coaching walk or video call to bring hidden patterns into view.
+            </p>
+          </div>
+          <div class="lens-meta-box">
+            <div class="meta-row">
+              <span class="mono-label">Who it welcomes</span>
+              <span id="lens-audience" class="meta-value">Both men and women</span>
+            </div>
+            <div class="meta-row">
+              <span class="mono-label">Format &amp; Setting</span>
+              <span id="lens-setting" class="meta-value">Short video (€7.77) or within a 30–60 min session (€77.77)</span>
+            </div>
+            <div class="meta-row">
+              <span class="mono-label">Language</span>
+              <span id="lens-language" class="meta-value">English or Dutch (NL)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Structured At-a-Glance Comparison Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Offering</th>
+              <th>Tariff</th>
+              <th>Duration &amp; Format</th>
+              <th>Location &amp; Language</th>
+              <th>Primary Audience</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Short Video Tarot Reading</strong></td>
+              <td class="td-mono">€7.77</td>
+              <td>Max 5 min video · 1 question · 1–3 cards (max 4)</td>
+              <td>Online worldwide · EN / NL</td>
+              <td>Men &amp; women</td>
+            </tr>
+            <tr>
+              <td><strong>Nature &amp; Life Coaching</strong></td>
+              <td class="td-mono">€77.77</td>
+              <td>30–60 min · Life, nutrition &amp; herbs · optional Tarot &amp; hoopdance</td>
+              <td>Drenthe (face-to-face) or Video Call · EN / NL</td>
+              <td>Primarily women (heart, inner child, womb &amp; trauma healing)</td>
+            </tr>
+            <tr>
+              <td><strong>Live Sessions &amp; Reels</strong></td>
+              <td class="td-mono">Donation</td>
+              <td>Live streams &amp; short reels</td>
+              <td>Instagram, TikTok &amp; YouTube · EN / NL</td>
+              <td>Open to all · accessible for lower incomes</td>
+            </tr>
+            <tr>
+              <td><strong>Women’s Circle (<em>Vrouwencirkel</em>)</strong></td>
+              <td class="td-mono">Upcoming</td>
+              <td>Group circle (in development)</td>
+              <td>Drenthe · Coming soon</td>
+              <td>Women</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Booking Request Composer -->
+    <section id="book" class="section-block reveal">
+      <div class="section-header">
+        <div class="kicker">Book On Request</div>
+        <h2 class="section-title">Prepare your booking request</h2>
+        <p>
+          Choose your session below to compose a tailored booking brief in English or Dutch. You can copy your prepared request in one click to send via Instagram, TikTok, or email, and keep a local record of your notes here.
+        </p>
+      </div>
+
+      <div class="booking-wrapper">
+        <div class="booking-grid">
+          <!-- Left: Form Inputs -->
+          <div class="interactive-card">
+            <div class="form-group">
+              <span class="group-label">1. Select Offering &amp; Format</span>
+              <div class="option-pills" role="group" aria-label="Session options">
+                <button type="button" class="tier-btn" id="tier-tarot-video" aria-pressed="false" onclick="selectTier('tarot-video')">
+                  <span class="tier-btn-title">Video Tarot Reading</span>
+                  <span class="tier-btn-meta">€7.77 · Max 5 min · Online</span>
+                </button>
+                <button type="button" class="tier-btn" id="tier-coaching-drenthe" aria-pressed="true" onclick="selectTier('coaching-drenthe')">
+                  <span class="tier-btn-title">Drenthe Nature Coaching</span>
+                  <span class="tier-btn-meta">€77.77 · 30–60 min · Face-to-face</span>
+                </button>
+                <button type="button" class="tier-btn" id="tier-coaching-online" aria-pressed="false" onclick="selectTier('coaching-online')">
+                  <span class="tier-btn-title">Online Video Coaching</span>
+                  <span class="tier-btn-meta">€77.77 · 30–60 min · International</span>
+                </button>
+                <button type="button" class="tier-btn" id="tier-womens-circle" aria-pressed="false" onclick="selectTier('womens-circle')">
+                  <span class="tier-btn-title">Women’s Circle Interest</span>
+                  <span class="tier-btn-meta">Coming soon · Drenthe</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="field-label" for="client-name">2. Your Name</label>
+                <input type="text" id="client-name" placeholder="e.g. Sophie" oninput="updateBookingPreview()">
+              </div>
+              <div class="form-group">
+                <label class="field-label" for="client-lang">3. Session Language</label>
+                <select id="client-lang" onchange="updateBookingPreview()">
+                  <option value="en">English (UK / International)</option>
+                  <option value="nl">Nederlands (Dutch)</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="coaching-elements-group" class="form-group">
+              <span class="group-label">4. Elements You Would Like to Include</span>
+              <span class="field-hint">Optional — every €77.77 session is adapted to what you need on the day.</span>
+              <div class="checkbox-list">
+                <label class="check-pill">
+                  <input type="checkbox" id="opt-tarot" checked onchange="updateBookingPreview()">
+                  <span>Tarot cards</span>
+                </label>
+                <label class="check-pill">
+                  <input type="checkbox" id="opt-herbs" checked onchange="updateBookingPreview()">
+                  <span>Herbal &amp; nutritional advice</span>
+                </label>
+                <label class="check-pill">
+                  <input type="checkbox" id="opt-hoop" onchange="updateBookingPreview()">
+                  <span>Hoopdance coaching tool</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="field-label" id="focus-label" for="client-focus">5. Your Focus or Intention</label>
+              <span class="field-hint" id="focus-hint">Share what brings you here — life direction, nourishment, herbs, or heart, inner child, womb and trauma healing.</span>
+              <textarea id="client-focus" placeholder="Write a few sentences about what you would like to explore…" oninput="updateBookingPreview()"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="field-label" for="booking-channel">6. Where You Will Send This Request</label>
+              <select id="booking-channel" onchange="updateBookingPreview()">
+                <option value="Website Booking">Direct via Website Booking</option>
+                <option value="Instagram Link">Via Instagram Booking Link / DM</option>
+                <option value="TikTok Link">Via TikTok Booking Link / DM</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Right: Live Booking Brief Preview -->
+          <div class="summary-card">
+            <div class="summary-header">
+              <div>
+                <span class="mono-label" id="summary-location">Drenthe, NL · Face-to-Face</span>
+                <h3 id="summary-title" class="card-title">Drenthe Nature Coaching</h3>
+              </div>
+              <span id="summary-price" class="summary-price">€77.77</span>
+            </div>
+
+            <p id="summary-meta" class="field-hint">
+              30–60 minutes in nature · Primarily for women · Life, nutrition &amp; herbal advice, with optional Tarot and hoopdance.
+            </p>
+
+            <div class="form-group">
+              <span class="group-label">Ready-to-Send Booking Brief</span>
+              <pre id="brief-preview" class="brief-preview"></pre>
+            </div>
+
+            <div class="summary-actions">
+              <button type="button" class="btn btn-primary" onclick="copyBookingBrief()">
+                <i data-lucide="copy" aria-hidden="true"></i>
+                <span>Copy Booking Brief</span>
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="saveBookingNote()">
+                <i data-lucide="bookmark-plus" aria-hidden="true"></i>
+                <span>Save Request Note</span>
+              </button>
+            </div>
+
+            <div id="booking-status" class="status-banner" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Saved Request Notes (Persisted via notebookAppApi) -->
+      <div class="saved-panel">
+        <div class="saved-header">
+          <div>
+            <span class="mono-label">Saved Locally in This Notebook</span>
+            <h3>Your Saved Booking Briefs</h3>
+          </div>
+          <button type="button" id="clear-saved-btn" class="btn btn-secondary is-hidden" onclick="clearSavedNotes(this)">
+            <i data-lucide="trash-2" aria-hidden="true"></i>
+            <span>Clear saved notes</span>
+          </button>
+        </div>
+        <div id="saved-list" class="saved-list"></div>
+      </div>
+    </section>
+
+    <!-- Section 4: Social Channels & Donation Access -->
+    <section id="channels" class="section-block reveal">
+      <div class="section-header">
+        <div class="kicker">Reels, Lives &amp; Community Access</div>
+        <h2 class="section-title">Connect via Instagram, TikTok or YouTube</h2>
+        <p>
+          If a fixed private tariff is out of reach right now, please join my live sessions on a donation basis. Booking links for private €7.77 and €77.77 sessions are also shared directly from Instagram and TikTok.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="channel-card">
+          <div class="channel-head">
+            <i data-lucide="instagram" aria-hidden="true"></i>
+            <h3>Instagram</h3>
+          </div>
+          <p>
+            Follow along for reels on nature, herbs, and Tarot, join live donation-based Q&amp;A sessions, or tap the profile booking link to arrange a €7.77 reading or €77.77 session.
+          </p>
+          <span class="mono-label">Reels · Donation Lives · Booking Link</span>
+        </div>
+
+        <div class="channel-card">
+          <div class="channel-head">
+            <i data-lucide="clapperboard" aria-hidden="true"></i>
+            <h3>TikTok</h3>
+          </div>
+          <p>
+            Short daily reflections, Tarot card pulls, and live sessions with donation support — plus a direct link in profile to book a private session.
+          </p>
+          <span class="mono-label">Short Reels · Live Sessions · Booking Link</span>
+        </div>
+
+        <div class="channel-card">
+          <div class="channel-head">
+            <i data-lucide="youtube" aria-hidden="true"></i>
+            <h3>YouTube</h3>
+          </div>
+          <p>
+            Longer nature reflections and donation-supported live sessions, keeping guidance accessible for people on lower incomes wherever you are based.
+          </p>
+          <span class="mono-label">Accessible Video · Donation Support</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>Josefine — Tarot, Nature Coaching &amp; Herbal Advice · Drenthe (NL) &amp; International Online</span>
+      <span>Grounded in Josefine’s source note ‘Natuur en Tarieven’.</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const TIERS = {
+      'tarot-video': {
+        title: `Short Video Tarot Reading`,
+        price: `€7.77`,
+        location: `Online Worldwide · Short Video`,
+        meta: `Maximum 5 minutes · 1 focused question · 1–3 cards (max 4) · Open to men and women.`,
+        focusLabel: `5. Your Single Tarot Question`,
+        focusHint: `Keep your question clear and focused — the 1–3 card spread (up to 4 cards) will address this one question.`,
+        focusPlaceholder: `Write the one question you would like explored in your short video reading…`,
+        showCoachingOpts: false
+      },
+      'coaching-drenthe': {
+        title: `Drenthe Nature Coaching`,
+        price: `€77.77`,
+        location: `Drenthe, NL · Face-to-Face`,
+        meta: `30–60 minutes in nature · Primarily for women · Life, nutrition & herbal advice, with optional Tarot and hoopdance.`,
+        focusLabel: `5. Your Focus or Intention`,
+        focusHint: `Share what brings you here — life direction, nourishment, herbs, or heart, inner child, womb and trauma healing.`,
+        focusPlaceholder: `Share what you would like to explore during our time in Drenthe…`,
+        showCoachingOpts: true
+      },
+      'coaching-online': {
+        title: `Online Video Coaching`,
+        price: `€77.77`,
+        location: `International · Video Call`,
+        meta: `30–60 minutes via video call · Primarily for women · Life, nutrition & herbal advice, with optional Tarot and hoopdance.`,
+        focusLabel: `5. Your Focus or Intention`,
+        focusHint: `Share what brings you here — life direction, nourishment, herbs, or heart, inner child, womb and trauma healing.`,
+        focusPlaceholder: `Share what you would like to explore during our video session…`,
+        showCoachingOpts: true
+      },
+      'womens-circle': {
+        title: `Women’s Circle (Coming Soon)`,
+        price: `Upcoming`,
+        location: `Drenthe, NL · Future Circle`,
+        meta: `Vrouwencirkel is currently in development. Register your interest to hear when circles open.`,
+        focusLabel: `5. What Draws You to a Women’s Circle?`,
+        focusHint: `Optional note about your interest in heart, inner child, womb, trauma healing, nature or nourishment in circle.`,
+        focusPlaceholder: `Let me know what resonates with you about joining a future Women’s Circle…`,
+        showCoachingOpts: false
+      }
+    };
+
+    const LENS_DATA = {
+      tarot: {
+        title: `Tarot as a clear, compassionate mirror`,
+        desc: `Short Tarot readings focus on one clear question using 1 to 3 cards (up to 4 cards at most) in a video under five minutes. Cards can also be drawn during a 30–60 minute coaching walk or video call to bring hidden patterns into view.`,
+        audience: `Both men and women`,
+        setting: `Short video (€7.77) or within a 30–60 min session (€77.77)`,
+        language: `English or Dutch (NL)`
+      },
+      nature: {
+        title: `Nature, herbal guidance and nourishing food`,
+        desc: `Drenthe’s woods and heathland are more than a backdrop — walking in nature calms the nervous system and restores perspective. Sessions weave practical nutritional guidance and herbal advice into your everyday rhythm, whether face-to-face in Drenthe or online.`,
+        audience: `Primarily women (open enquiry welcome)`,
+        setting: `30–60 min in Drenthe or via video call (€77.77)`,
+        language: `English or Dutch (NL)`
+      },
+      healing: {
+        title: `Connecting heart, inner child, womb and trauma healing`,
+        desc: `A warm, unhurried space for women doing deep inner work — tending to heartache, inner-child wounds, womb wisdom, and gentle trauma recovery, supported by the grounding elements of nature and nourishment.`,
+        audience: `Women (and upcoming Women’s Circle / Vrouwencirkel)`,
+        setting: `30–60 min face-to-face in Drenthe or video call (€77.77)`,
+        language: `English or Dutch (NL)`
+      },
+      hoop: {
+        title: `Hoopdance as an embodied coaching instrument`,
+        desc: `Hoopdance here means mindful movement with a hoop used gently inside a life-coaching session to help release tension and reconnect with your body. It is never a stage show — fire hooping remains purely a personal practice for myself.`,
+        audience: `Primarily women within life coaching`,
+        setting: `Optional tool inside a 30–60 min session (€77.77)`,
+        language: `English or Dutch (NL)`
+      }
+    };
+
+    let appState = {
+      tier: 'coaching-drenthe',
+      name: ``,
+      lang: 'en',
+      optTarot: true,
+      optHerbs: true,
+      optHoop: false,
+      focus: ``,
+      channel: 'Website Booking',
+      savedNotes: []
+    };
+
+    function setActiveLens(key) {
+      const data = LENS_DATA[key];
+      if (!data) return;
+
+      const tabs = ['tarot', 'nature', 'healing', 'hoop'];
+      tabs.forEach(function (t) {
+        const btn = document.getElementById('tab-' + t);
+        if (btn) btn.setAttribute('aria-selected', t === key ? 'true' : 'false');
+      });
+
+      const titleEl = document.getElementById('lens-title');
+      const descEl = document.getElementById('lens-desc');
+      const audEl = document.getElementById('lens-audience');
+      const setEl = document.getElementById('lens-setting');
+      const langEl = document.getElementById('lens-language');
+      const panelEl = document.getElementById('lens-tabpanel');
+
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (audEl) audEl.textContent = data.audience;
+      if (setEl) setEl.textContent = data.setting;
+      if (langEl) langEl.textContent = data.language;
+      if (panelEl) panelEl.setAttribute('aria-labelledby', 'tab-' + key);
+    }
+
+    function selectTier(tierKey) {
+      if (!TIERS[tierKey]) return;
+      appState.tier = tierKey;
+      applyTierUI();
+      updateBookingPreview();
+      persistState();
+    }
+
+    function selectTierAndJump(tierKey) {
+      selectTier(tierKey);
+    }
+
+    function applyTierUI() {
+      const tier = TIERS[appState.tier];
+      if (!tier) return;
+
+      Object.keys(TIERS).forEach(function (key) {
+        const btn = document.getElementById('tier-' + key);
+        if (btn) btn.setAttribute('aria-pressed', key === appState.tier ? 'true' : 'false');
+      });
+
+      const elementsGroup = document.getElementById('coaching-elements-group');
+      if (elementsGroup) {
+        if (tier.showCoachingOpts) {
+          elementsGroup.classList.remove('is-hidden');
+        } else {
+          elementsGroup.classList.add('is-hidden');
+        }
+      }
+
+      const focusLabel = document.getElementById('focus-label');
+      const focusHint = document.getElementById('focus-hint');
+      const focusInput = document.getElementById('client-focus');
+      const sumLoc = document.getElementById('summary-location');
+      const sumTitle = document.getElementById('summary-title');
+      const sumPrice = document.getElementById('summary-price');
+      const sumMeta = document.getElementById('summary-meta');
+
+      if (focusLabel) focusLabel.textContent = tier.focusLabel;
+      if (focusHint) focusHint.textContent = tier.focusHint;
+      if (focusInput) focusInput.placeholder = tier.focusPlaceholder;
+      if (sumLoc) sumLoc.textContent = tier.location;
+      if (sumTitle) sumTitle.textContent = tier.title;
+      if (sumPrice) sumPrice.textContent = tier.price;
+      if (sumMeta) sumMeta.textContent = tier.meta;
+    }
+
+    function readFormIntoState() {
+      const nameEl = document.getElementById('client-name');
+      const langEl = document.getElementById('client-lang');
+      const tarotEl = document.getElementById('opt-tarot');
+      const herbsEl = document.getElementById('opt-herbs');
+      const hoopEl = document.getElementById('opt-hoop');
+      const focusEl = document.getElementById('client-focus');
+      const chanEl = document.getElementById('booking-channel');
+
+      if (nameEl) appState.name = nameEl.value;
+      if (langEl) appState.lang = langEl.value;
+      if (tarotEl) appState.optTarot = tarotEl.checked;
+      if (herbsEl) appState.optHerbs = herbsEl.checked;
+      if (hoopEl) appState.optHoop = hoopEl.checked;
+      if (focusEl) appState.focus = focusEl.value;
+      if (chanEl) appState.channel = chanEl.value;
+    }
+
+    function buildBriefText() {
+      const tier = TIERS[appState.tier] || TIERS['coaching-drenthe'];
+      const clientName = appState.name.trim() || (appState.lang === 'nl' ? `[Jouw naam]` : `[Your name]`);
+      const focusText = appState.focus.trim() || (appState.lang === 'nl' ? `[Mijn vraag / onderwerp]` : `[My question or focus]`);
+
+      const selectedElements = [];
+      if (tier.showCoachingOpts) {
+        if (appState.optTarot) selectedElements.push(appState.lang === 'nl' ? `Tarotkaarten` : `Tarot cards`);
+        if (appState.optHerbs) selectedElements.push(appState.lang === 'nl' ? `Voedings- en kruidenadvies` : `Nutritional & herbal advice`);
+        if (appState.optHoop) selectedElements.push(appState.lang === 'nl' ? `Hoopdance als coachtool` : `Hoopdance coaching tool`);
+      }
+
+      if (appState.lang === 'nl') {
+        const nlLines = [
+          `Hoi Josefine,`,
+          ``,
+          `Graag wil ik een aanvraag doen via ${appState.channel}:`,
+          `- Sessie: ${tier.title} (${tier.price})`,
+          `- Locatie/vorm: ${tier.location}`,
+          `- Taal: Nederlands`
+        ];
+        if (selectedElements.length > 0) {
+          nlLines.push(`- Gewenste elementen: ${selectedElements.join(', ')}`);
+        }
+        nlLines.push(`- Vraag / intentie: ${focusText}`);
+        nlLines.push(``);
+        nlLines.push(`Hartelijke groet,`);
+        nlLines.push(clientName);
+        return nlLines.join('\n');
+      }
+
+      const enLines = [
+        `Hello Josefine,`,
+        ``,
+        `I would like to request a booking via ${appState.channel}:`,
+        `- Session: ${tier.title} (${tier.price})`,
+        `- Format: ${tier.location}`,
+        `- Preferred language: English`
+      ];
+      if (selectedElements.length > 0) {
+        enLines.push(`- Elements to include: ${selectedElements.join(', ')}`);
+      }
+      enLines.push(`- Question / focus: ${focusText}`);
+      enLines.push(``);
+      enLines.push(`Warm regards,`);
+      enLines.push(clientName);
+      return enLines.join('\n');
+    }
+
+    function updateBookingPreview() {
+      readFormIntoState();
+      const previewEl = document.getElementById('brief-preview');
+      if (previewEl) {
+        previewEl.textContent = buildBriefText();
+      }
+      persistState();
+    }
+
+    function showStatusBanner(message, isError) {
+      const banner = document.getElementById('booking-status');
+      if (!banner) return;
+      banner.textContent = message;
+      banner.classList.remove('is-success', 'is-error', 'is-visible');
+      banner.classList.add('is-visible', isError ? 'is-error' : 'is-success');
+    }
+
+    function copyBookingBrief() {
+      const text = buildBriefText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          showStatusBanner(`Booking brief copied to your clipboard — ready to paste into Instagram, TikTok, or email.`, false);
+        }).catch(function () {
+          showStatusBanner(`Could not access clipboard automatically. Please select and copy the brief text above.`, true);
+        });
+      } else {
+        showStatusBanner(`Clipboard copy is unavailable in this browser view — please select and copy the brief text above.`, true);
+      }
+    }
+
+    function saveBookingNote() {
+      readFormIntoState();
+      const focusTrimmed = appState.focus.trim();
+      if (!focusTrimmed) {
+        showStatusBanner(`Please add a brief note or question in Step 5 before saving your request.`, true);
+        const focusEl = document.getElementById('client-focus');
+        if (focusEl) focusEl.focus();
+        return;
+      }
+
+      const tier = TIERS[appState.tier] || TIERS['coaching-drenthe'];
+      const entry = {
+        id: String(Date.now()),
+        title: tier.title,
+        price: tier.price,
+        lang: appState.lang === 'nl' ? `NL` : `EN`,
+        channel: appState.channel,
+        name: appState.name.trim() || `Guest`,
+        focus: focusTrimmed,
+        brief: buildBriefText()
+      };
+
+      appState.savedNotes.unshift(entry);
+      if (appState.savedNotes.length > 10) {
+        appState.savedNotes = appState.savedNotes.slice(0, 10);
+      }
+
+      renderSavedNotes();
+      persistState();
+      showStatusBanner(`Saved "${tier.title}" to your local booking briefs below.`, false);
+    }
+
+    function removeSavedNote(noteId) {
+      appState.savedNotes = appState.savedNotes.filter(function (item) {
+        return item.id !== noteId;
+      });
+      renderSavedNotes();
+      persistState();
+    }
+
+    function clearSavedNotes(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        const span = btn.querySelector('span');
+        if (span) span.textContent = `Click again to clear all`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      const span = btn.querySelector('span');
+      if (span) span.textContent = `Clear saved notes`;
+      appState.savedNotes = [];
+      renderSavedNotes();
+      persistState();
+    }
+
+    function renderSavedNotes() {
+      const container = document.getElementById('saved-list');
+      const clearBtn = document.getElementById('clear-saved-btn');
+      if (!container) return;
+
+      container.innerHTML = '';
+
+      if (!appState.savedNotes || appState.savedNotes.length === 0) {
+        if (clearBtn) {
+          clearBtn.classList.add('is-hidden');
+          clearBtn.dataset.armed = 'false';
+          const span = clearBtn.querySelector('span');
+          if (span) span.textContent = `Clear saved notes`;
+        }
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = `No saved booking briefs yet. Fill in your session details above and select “Save Request Note” to keep a copy here.`;
+        container.appendChild(empty);
+        return;
+      }
+
+      if (clearBtn) clearBtn.classList.remove('is-hidden');
+
+      appState.savedNotes.forEach(function (note) {
+        const item = document.createElement('div');
+        item.className = 'saved-item';
+
+        const body = document.createElement('div');
+        body.className = 'saved-item-body';
+
+        const meta = document.createElement('span');
+        meta.className = 'mono-label';
+        meta.textContent = `${note.price} · ${note.lang} · ${note.channel}`;
+
+        const heading = document.createElement('strong');
+        heading.textContent = `${note.title} — ${note.name}`;
+
+        const excerpt = document.createElement('p');
+        excerpt.textContent = note.focus;
+
+        body.appendChild(meta);
+        body.appendChild(heading);
+        body.appendChild(excerpt);
+
+        const actions = document.createElement('div');
+        actions.className = 'summary-actions';
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'btn btn-secondary';
+        copyBtn.textContent = `Copy`;
+        copyBtn.onclick = function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(note.brief).then(function () {
+              showStatusBanner(`Copied saved brief for "${note.title}".`, false);
+            });
+          }
+        };
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn btn-secondary';
+        delBtn.textContent = `Remove`;
+        delBtn.onclick = function () {
+          removeSavedNote(note.id);
+        };
+
+        actions.appendChild(copyBtn);
+        actions.appendChild(delBtn);
+
+        item.appendChild(body);
+        item.appendChild(actions);
+        container.appendChild(item);
+      });
+    }
+
+    function applyStateToDOM() {
+      const nameEl = document.getElementById('client-name');
+      const langEl = document.getElementById('client-lang');
+      const tarotEl = document.getElementById('opt-tarot');
+      const herbsEl = document.getElementById('opt-herbs');
+      const hoopEl = document.getElementById('opt-hoop');
+      const focusEl = document.getElementById('client-focus');
+      const chanEl = document.getElementById('booking-channel');
+
+      if (nameEl) nameEl.value = appState.name || ``;
+      if (langEl) langEl.value = appState.lang || 'en';
+      if (tarotEl) tarotEl.checked = Boolean(appState.optTarot);
+      if (herbsEl) herbsEl.checked = Boolean(appState.optHerbs);
+      if (hoopEl) hoopEl.checked = Boolean(appState.optHoop);
+      if (focusEl) focusEl.value = appState.focus || ``;
+      if (chanEl) chanEl.value = appState.channel || 'Website Booking';
+
+      applyTierUI();
+      const previewEl = document.getElementById('brief-preview');
+      if (previewEl) previewEl.textContent = buildBriefText();
+      renderSavedNotes();
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore storage failure in detached preview
+        }
+      }
+    }
+
+    function initScrollReveals() {
+      const reveals = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        reveals.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      reveals.forEach(function (el) {
+        observer.observe(el);
+      });
+    }
+
+    async function initApp() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, appState, saved);
+            if (!Array.isArray(appState.savedNotes)) {
+              appState.savedNotes = [];
+            }
+          }
+        } catch (err) {
+          // Proceed with defaults
+        }
+      }
+
+      applyStateToDOM();
+      initScrollReveals();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

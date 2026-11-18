@@ -1,0 +1,6 @@
+---
+description: BBs HTML-code-basis (CrocoBuilder-ready)
+globs:
+alwaysApply: true
+---
+Lees en volg AGENTS.md in de repo-root als enige bron van waarheid voor de code-standaard: semantische HTML5 met precies één container per sectie, één centraal CSS-bestand (css/style.css) met :root-variabelen en BEM-classes, geen Tailwind-utility-soep of inline styles, kerninhoud statisch in de HTML, FAQ via details/summary, geen CDN-afhankelijkheden. Eén klus is één branch; eerst audit-rapport, dan gefixte fix-round met diffs, niets pushen zonder akkoord.
